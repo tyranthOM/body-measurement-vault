@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { LogOut, Ruler, Sliders, LayoutDashboard } from 'lucide-react';
+import { LogOut, Sliders, LayoutDashboard } from 'lucide-react';
+import logoImg from '../assets/logo.jpg';
 
 export default function Navbar() {
   const { user, loginWithGoogle, logout } = useAuth();
@@ -13,12 +14,14 @@ export default function Navbar() {
         
         {/* Brand Logo & Name */}
         <Link to="/" className="flex items-center gap-3 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-slate-900 to-slate-800 text-white flex items-center justify-center font-bold text-sm shadow-xs border border-slate-700/50 group-hover:scale-105 transition">
-            <Ruler className="w-4 h-4 text-blue-400 stroke-[2.5]" />
-          </div>
+          <img
+            src={logoImg}
+            alt="Measure Vault Logo"
+            className="w-10 h-10 object-contain rounded-lg border border-slate-200/80 shadow-2xs group-hover:scale-105 transition"
+          />
           <div className="flex flex-col">
             <span className="font-bold text-base tracking-tight text-slate-900 group-hover:text-blue-600 transition">
-              Measure Vault
+              MEASURE-VAULT
             </span>
             <span className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider hidden sm:inline-block">
               Body Dimensions Vault
