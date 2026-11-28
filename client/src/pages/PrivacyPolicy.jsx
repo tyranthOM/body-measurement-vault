@@ -57,16 +57,31 @@ export default function PrivacyPolicy() {
           <section className="space-y-3">
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
               <Lock className="w-4 h-4 text-blue-600" />
-              3. Google API User Data Policy Compliance
+              3. Explicit Disclosure on Google User Data Usage
             </h2>
             <p>
-              Body Measurement Vault uses Google OAuth exclusively for secure, passwordless authentication. 
+              Measure-Vault accesses, uses, stores, and handles Google user data strictly in accordance with Google API Services User Data Policy, including the Limited Use requirements:
             </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-slate-600">
-              <li>We only request read access to basic profile scopes: <code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">userinfo.email</code> and <code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">userinfo.profile</code>.</li>
-              <li>We <strong>do not</strong> request access to your Google Drive, Gmail, Contacts, Calendar, or any other Google Workspace data.</li>
-              <li>We <strong>do not sell, rent, monetize, or transfer</strong> user data to third-party data brokers, advertising platforms, or marketing networks.</li>
-              <li>Google user data is not used for training artificial intelligence or generalized machine learning models.</li>
+            <ul className="list-disc pl-5 space-y-2 text-slate-600">
+              <li>
+                <strong>How Measure-Vault Accesses Google Data:</strong> When you click &quot;Sign in with Google&quot;, you are redirected to Google&apos;s secure authorization page requesting consent to access only basic OpenID scopes (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">userinfo.email</code> and <code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">userinfo.profile</code>).
+              </li>
+              <li>
+                <strong>How Measure-Vault Uses Google Data:</strong>
+                <ul className="list-circle pl-5 mt-1 space-y-1">
+                  <li>Your <strong>Email Address</strong> and <strong>Google Subject ID</strong> are used solely to authenticate your account and ensure your body measurements remain strictly private and isolated to you.</li>
+                  <li>Your <strong>Name</strong> and <strong>Profile Picture</strong> are used exclusively to personalize your in-app experience and top navigation header.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>How Measure-Vault Stores Google Data:</strong> Your Google profile information is stored securely in our MongoDB Atlas database encrypted at rest. We never request, store, or have access to your Google account password or access tokens.
+              </li>
+              <li>
+                <strong>Sharing & Third Parties:</strong> Measure-Vault <strong>does not share, transfer, disclose, or sell</strong> Google user data to any third-party advertisers, data brokers, or external entities.
+              </li>
+              <li>
+                <strong>AI & Machine Learning Prohibition:</strong> Google user data is never used to train or fine-tune artificial intelligence models, machine learning models, or automated recommendation algorithms.
+              </li>
             </ul>
           </section>
 
