@@ -111,7 +111,8 @@ export default function MeasurementEditor({
       });
       setSaving(false);
     } catch (err) {
-      setError(err.message || 'Validation error saving measurement');
+      const serverMsg = err.response?.data?.message || err.message || 'Validation error saving measurement';
+      setError(serverMsg);
       setSaving(false);
     }
   };
