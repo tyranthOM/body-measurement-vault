@@ -22,7 +22,8 @@ router.get(
   }),
   (req, res) => {
     // Successful login - redirect back to frontend dashboard
-    res.redirect(`${process.env.CLIENT_URL || 'http://localhost:5173'}/dashboard`);
+    const targetUrl = (process.env.CLIENT_URL || 'http://localhost:5173').replace(/\/+$/, '');
+    res.redirect(`${targetUrl}/dashboard`);
   }
 );
 

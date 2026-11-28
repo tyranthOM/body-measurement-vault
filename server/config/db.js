@@ -1,4 +1,12 @@
 import mongoose from 'mongoose';
+import dns from 'node:dns';
+
+// Ensure Node can resolve MongoDB Atlas SRV records even if local ISP DNS fails
+try {
+  dns.setServers(['8.8.8.8', '1.1.1.1']);
+} catch (e) {
+  // fallback if permissions restrict custom DNS
+}
 
 export async function connectDB() {
   const uri = process.env.MONGODB_URI;

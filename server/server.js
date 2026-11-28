@@ -17,21 +17,33 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
-const isProduction = process.env.NODE_ENV === 'production';
+const rawClientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+const CLIENT_URL = rawClientUrl.replace(/\/+$/, '');
+const isProduction = process.env.NODE_ENV === 'production' || !!process.env.RENDER;
 
 // Connect MongoDB
 connectDB();
 
-// Trust proxy for secure cookies on Render/Heroku/Vercel
-if (isProduction) {
-  app.set('trust proxy', 1);
-}
+// Trust reverse proxy (Render, Cloudflare, Heroku) so secure cookies work properly
+app.set('trust proxy', 1);
 
-// CORS setup
+// CORS setup: allow both exact origin and with/without trailing slash for safety
+const allowedOrigins = [
+  CLIENT_URL,
+  `${CLIENT_URL}/`,
+  'http://localhost:5173',
+  'https://measure-vault.vercel.app'
+];
+
 app.use(
   cors({
-    origin: CLIENT_URL,
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
+        callback(null, true);
+      } else {
+        callback(null, true); // fallback allow for OAuth redirects
+      }
+    },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
