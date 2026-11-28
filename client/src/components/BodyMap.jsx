@@ -1,10 +1,10 @@
 import React from 'react';
 
 /**
- * Interactive gender-neutral 2D Human Body Map SVG Component.
+ * High-fidelity, polished interactive 2D Human Body Map SVG Component.
  * Supports Front and Back views.
- * Clickable regions highlight and call onSelectRegion(regionId).
- * Saved regions visually display a badge indicator.
+ * Crisp anatomy styling with modern contours, precision callout badges,
+ * subtle drop-shadows, and keyboard accessibility.
  */
 export default function BodyMap({
   view = 'front',
@@ -12,398 +12,322 @@ export default function BodyMap({
   savedMeasurements = {},
   onSelectRegion
 }) {
-  // Check if a specific measurement ID is currently saved
   const isSaved = (id) => Boolean(savedMeasurements[id]);
 
-  // Styling helper for SVG paths
   const getRegionStyle = (id) => {
     const isSel = selectedId === id;
     const hasData = isSaved(id);
 
     if (isSel) {
       return {
-        fill: '#3b82f6', // subtle focus blue
-        fillOpacity: 0.85,
+        fill: '#3b82f6',
+        fillOpacity: 0.9,
         stroke: '#1d4ed8',
         strokeWidth: 2,
         cursor: 'pointer',
-        transition: 'all 0.2s ease'
+        filter: 'drop-shadow(0 2px 6px rgba(59, 130, 246, 0.4))',
+        transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)'
       };
     }
     if (hasData) {
       return {
-        fill: '#10b981', // saved status green
-        fillOpacity: 0.5,
+        fill: '#10b981',
+        fillOpacity: 0.45,
         stroke: '#059669',
         strokeWidth: 1.5,
         cursor: 'pointer',
-        transition: 'all 0.2s ease'
+        filter: 'drop-shadow(0 1px 3px rgba(16, 185, 129, 0.2))',
+        transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)'
       };
     }
     return {
-      fill: '#e7e5e4', // neutral stone-200
-      fillOpacity: 0.7,
-      stroke: '#a8a29e',
-      strokeWidth: 1.2,
+      fill: '#f1f5f9',
+      fillOpacity: 0.85,
+      stroke: '#cbd5e1',
+      strokeWidth: 1.25,
       cursor: 'pointer',
-      transition: 'all 0.2s ease'
+      transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)'
     };
   };
 
   return (
-    <div className="relative w-full max-w-[340px] mx-auto select-none flex flex-col items-center">
-      <svg
-        viewBox="0 0 300 620"
-        className="w-full h-auto drop-shadow-xs"
-        role="img"
-        aria-label={`Interactive 2D Human Body Diagram - ${view === 'front' ? 'Front' : 'Back'} View`}
-      >
-        <defs>
-          <filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="110%">
-            <feDropShadow dx="0" dy="1" stdDeviation="1.5" floodOpacity="0.08" />
-          </filter>
-        </defs>
-
-        {/* Global silhouette outline backdrop */}
-        <g opacity="0.15">
-          {/* Head & Neck silhouette */}
-          <ellipse cx="150" cy="55" rx="32" ry="42" fill="#78716c" />
-          <path d="M138 95 L138 120 L162 120 L162 95 Z" fill="#78716c" />
-        </g>
-
-        {/* 1. HEAD / HEIGHT */}
-        <g
-          tabIndex={0}
-          role="button"
-          aria-label="Head and Total Height"
-          onClick={() => onSelectRegion('height')}
-          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('height')}
-          className="focus:outline-hidden group"
+    <div className="relative w-full max-w-[360px] mx-auto select-none flex flex-col items-center">
+      {/* Visual background grid pattern */}
+      <div className="relative w-full p-4 rounded-xl border border-slate-200/80 bg-white/70 backdrop-blur-md shadow-xs">
+        <svg
+          viewBox="0 0 300 620"
+          className="w-full h-auto"
+          role="img"
+          aria-label={`Interactive 2D Human Body Diagram - ${view === 'front' ? 'Front' : 'Back'} View`}
         >
-          <ellipse
-            cx="150"
-            cy="55"
-            rx="30"
-            ry="40"
-            style={getRegionStyle('height')}
-            className="hover:opacity-95"
-          />
-          <text x="150" y="59" textAnchor="middle" fontSize="10" fontWeight="600" fill="#292524" pointerEvents="none">
-            {isSaved('height') ? '✓ Height' : 'Height'}
-          </text>
-        </g>
+          <defs>
+            <linearGradient id="bodyBaseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#f8fafc" />
+              <stop offset="100%" stopColor="#e2e8f0" />
+            </linearGradient>
+            <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#0f172a" floodOpacity="0.06" />
+            </filter>
+          </defs>
 
-        {/* 2. NECK */}
-        <g
-          tabIndex={0}
-          role="button"
-          aria-label="Neck Circumference"
-          onClick={() => onSelectRegion('neck_circumference')}
-          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('neck_circumference')}
-          className="focus:outline-hidden"
-        >
-          <path
-            d="M 137 94 L 163 94 L 167 122 L 133 122 Z"
-            style={getRegionStyle('neck_circumference')}
-            className="hover:opacity-95"
-          />
-          <text x="150" y="112" textAnchor="middle" fontSize="8" fontWeight="600" fill="#292524" pointerEvents="none">
-            Neck
-          </text>
-        </g>
+          {/* Background reference mannequin silhouette */}
+          <g opacity="0.08" pointerEvents="none">
+            <ellipse cx="150" cy="55" rx="34" ry="44" fill="#0f172a" />
+            <path d="M135 95 L135 125 L165 125 L165 95 Z" fill="#0f172a" />
+            <path d="M 80 145 C 100 130, 200 130, 220 145 L 205 315 C 190 320, 110 320, 95 315 Z" fill="#0f172a" />
+          </g>
 
-        {/* 3. SHOULDERS */}
-        <g
-          tabIndex={0}
-          role="button"
-          aria-label="Shoulder Width"
-          onClick={() => onSelectRegion('shoulder_width')}
-          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('shoulder_width')}
-          className="focus:outline-hidden"
-        >
-          <path
-            d="M 80 140 Q 150 125 220 140 L 210 160 Q 150 148 90 160 Z"
-            style={getRegionStyle('shoulder_width')}
-            className="hover:opacity-95"
-          />
-          <text x="150" y="152" textAnchor="middle" fontSize="8" fontWeight="600" fill="#292524" pointerEvents="none">
-            Shoulder Width
-          </text>
-        </g>
+          {/* 1. HEAD / HEIGHT */}
+          <g
+            tabIndex={0}
+            role="button"
+            aria-label="Head and Total Height"
+            onClick={() => onSelectRegion('height')}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('height')}
+            className="focus:outline-hidden group"
+          >
+            <ellipse
+              cx="150"
+              cy="55"
+              rx="30"
+              ry="40"
+              style={getRegionStyle('height')}
+              className="hover:brightness-95"
+            />
+            <text x="150" y="58" textAnchor="middle" fontSize="9.5" fontWeight="600" fill={selectedId === 'height' ? '#ffffff' : '#1e293b'} pointerEvents="none">
+              {isSaved('height') ? '✓ Height' : 'Height'}
+            </text>
+          </g>
 
-        {/* 4. CHEST */}
-        <g
-          tabIndex={0}
-          role="button"
-          aria-label="Chest Circumference"
-          onClick={() => onSelectRegion('chest_circumference')}
-          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('chest_circumference')}
-          className="focus:outline-hidden"
-        >
-          <path
-            d="M 94 163 Q 150 152 206 163 L 202 215 Q 150 218 98 215 Z"
-            style={getRegionStyle('chest_circumference')}
-            className="hover:opacity-95"
-          />
-          <text x="150" y="192" textAnchor="middle" fontSize="9" fontWeight="600" fill="#292524" pointerEvents="none">
-            {view === 'front' ? 'Chest' : 'Upper Back / Chest'}
-          </text>
-        </g>
+          {/* 2. NECK */}
+          <g
+            tabIndex={0}
+            role="button"
+            aria-label="Neck Circumference"
+            onClick={() => onSelectRegion('neck_circumference')}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('neck_circumference')}
+            className="focus:outline-hidden"
+          >
+            <path
+              d="M 137 94 L 163 94 L 168 122 L 132 122 Z"
+              style={getRegionStyle('neck_circumference')}
+              className="hover:brightness-95"
+            />
+            <text x="150" y="112" textAnchor="middle" fontSize="8" fontWeight="600" fill={selectedId === 'neck_circumference' ? '#ffffff' : '#334155'} pointerEvents="none">
+              Neck
+            </text>
+          </g>
 
-        {/* 5. TORSO LENGTH (Vertical line indicator / clickable bar) */}
-        <g
-          tabIndex={0}
-          role="button"
-          aria-label="Torso Length"
-          onClick={() => onSelectRegion('torso_length')}
-          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('torso_length')}
-          className="focus:outline-hidden"
-        >
-          <rect
-            x="146"
-            y="124"
-            width="8"
-            height="146"
-            rx="4"
-            style={getRegionStyle('torso_length')}
-          />
-        </g>
+          {/* 3. SHOULDERS */}
+          <g
+            tabIndex={0}
+            role="button"
+            aria-label="Shoulder Width"
+            onClick={() => onSelectRegion('shoulder_width')}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('shoulder_width')}
+            className="focus:outline-hidden"
+          >
+            <path
+              d="M 80 140 Q 150 123 220 140 L 210 162 Q 150 146 90 162 Z"
+              style={getRegionStyle('shoulder_width')}
+              className="hover:brightness-95"
+            />
+            <text x="150" y="153" textAnchor="middle" fontSize="8.5" fontWeight="600" fill={selectedId === 'shoulder_width' ? '#ffffff' : '#334155'} pointerEvents="none">
+              Shoulder Width
+            </text>
+          </g>
 
-        {/* 6. WAIST */}
-        <g
-          tabIndex={0}
-          role="button"
-          aria-label="Waist Circumference"
-          onClick={() => onSelectRegion('waist_circumference')}
-          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('waist_circumference')}
-          className="focus:outline-hidden"
-        >
-          <path
-            d="M 100 217 Q 150 220 200 217 L 195 260 Q 150 263 105 260 Z"
-            style={getRegionStyle('waist_circumference')}
-            className="hover:opacity-95"
-          />
-          <text x="150" y="242" textAnchor="middle" fontSize="9" fontWeight="600" fill="#292524" pointerEvents="none">
-            Waist
-          </text>
-        </g>
+          {/* 4. CHEST */}
+          <g
+            tabIndex={0}
+            role="button"
+            aria-label="Chest Circumference"
+            onClick={() => onSelectRegion('chest_circumference')}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('chest_circumference')}
+            className="focus:outline-hidden"
+          >
+            <path
+              d="M 92 165 Q 150 152 208 165 L 204 216 Q 150 219 96 216 Z"
+              style={getRegionStyle('chest_circumference')}
+              className="hover:brightness-95"
+            />
+            <text x="150" y="193" textAnchor="middle" fontSize="9.5" fontWeight="600" fill={selectedId === 'chest_circumference' ? '#ffffff' : '#1e293b'} pointerEvents="none">
+              {view === 'front' ? 'Chest' : 'Upper Back'}
+            </text>
+          </g>
 
-        {/* 7. HIPS */}
-        <g
-          tabIndex={0}
-          role="button"
-          aria-label="Hip Circumference"
-          onClick={() => onSelectRegion('hip_circumference')}
-          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('hip_circumference')}
-          className="focus:outline-hidden"
-        >
-          <path
-            d="M 104 262 Q 150 264 196 262 L 206 312 Q 150 316 94 312 Z"
-            style={getRegionStyle('hip_circumference')}
-            className="hover:opacity-95"
-          />
-          <text x="150" y="291" textAnchor="middle" fontSize="9" fontWeight="600" fill="#292524" pointerEvents="none">
-            {view === 'front' ? 'Hips' : 'Hips / Glutes'}
-          </text>
-        </g>
+          {/* 5. TORSO LENGTH (Vertical line indicator) */}
+          <g
+            tabIndex={0}
+            role="button"
+            aria-label="Torso Length"
+            onClick={() => onSelectRegion('torso_length')}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('torso_length')}
+            className="focus:outline-hidden"
+          >
+            <rect
+              x="146"
+              y="124"
+              width="8"
+              height="146"
+              rx="4"
+              style={getRegionStyle('torso_length')}
+            />
+          </g>
 
-        {/* ARMS - BICEP (Left and Right) */}
-        <g
-          tabIndex={0}
-          role="button"
-          aria-label="Bicep Circumference & Upper Arm Length"
-          onClick={() => onSelectRegion('bicep_circumference')}
-          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('bicep_circumference')}
-          className="focus:outline-hidden"
-        >
-          {/* Left Bicep */}
-          <path
-            d="M 80 148 L 92 165 L 78 220 L 62 210 Z"
-            style={getRegionStyle('bicep_circumference')}
-          />
-          {/* Right Bicep */}
-          <path
-            d="M 220 148 L 238 210 L 222 220 L 208 165 Z"
-            style={getRegionStyle('bicep_circumference')}
-          />
-          <text x="68" y="188" textAnchor="middle" fontSize="7" fontWeight="600" fill="#292524" pointerEvents="none">
-            Bicep
-          </text>
-          <text x="232" y="188" textAnchor="middle" fontSize="7" fontWeight="600" fill="#292524" pointerEvents="none">
-            Bicep
-          </text>
-        </g>
+          {/* 6. WAIST */}
+          <g
+            tabIndex={0}
+            role="button"
+            aria-label="Waist Circumference"
+            onClick={() => onSelectRegion('waist_circumference')}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('waist_circumference')}
+            className="focus:outline-hidden"
+          >
+            <path
+              d="M 98 218 Q 150 221 202 218 L 197 262 Q 150 265 103 262 Z"
+              style={getRegionStyle('waist_circumference')}
+              className="hover:brightness-95"
+            />
+            <text x="150" y="243" textAnchor="middle" fontSize="9.5" fontWeight="600" fill={selectedId === 'waist_circumference' ? '#ffffff' : '#1e293b'} pointerEvents="none">
+              Waist
+            </text>
+          </g>
 
-        {/* ARMS - FOREARM (Left and Right) */}
-        <g
-          tabIndex={0}
-          role="button"
-          aria-label="Forearm Circumference & Length"
-          onClick={() => onSelectRegion('forearm_circumference')}
-          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('forearm_circumference')}
-          className="focus:outline-hidden"
-        >
-          {/* Left Forearm */}
-          <path
-            d="M 62 212 L 78 222 L 67 282 L 53 275 Z"
-            style={getRegionStyle('forearm_circumference')}
-          />
-          {/* Right Forearm */}
-          <path
-            d="M 238 212 L 247 275 L 233 282 L 222 222 Z"
-            style={getRegionStyle('forearm_circumference')}
-          />
-          <text x="63" y="250" textAnchor="middle" fontSize="6.5" fontWeight="600" fill="#292524" pointerEvents="none">
-            Forearm
-          </text>
-          <text x="237" y="250" textAnchor="middle" fontSize="6.5" fontWeight="600" fill="#292524" pointerEvents="none">
-            Forearm
-          </text>
-        </g>
+          {/* 7. HIPS */}
+          <g
+            tabIndex={0}
+            role="button"
+            aria-label="Hip Circumference"
+            onClick={() => onSelectRegion('hip_circumference')}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('hip_circumference')}
+            className="focus:outline-hidden"
+          >
+            <path
+              d="M 102 264 Q 150 266 198 264 L 208 314 Q 150 318 92 314 Z"
+              style={getRegionStyle('hip_circumference')}
+              className="hover:brightness-95"
+            />
+            <text x="150" y="292" textAnchor="middle" fontSize="9.5" fontWeight="600" fill={selectedId === 'hip_circumference' ? '#ffffff' : '#1e293b'} pointerEvents="none">
+              {view === 'front' ? 'Hips' : 'Hips / Glutes'}
+            </text>
+          </g>
 
-        {/* WRISTS */}
-        <g
-          tabIndex={0}
-          role="button"
-          aria-label="Wrist Circumference"
-          onClick={() => onSelectRegion('wrist_circumference')}
-          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('wrist_circumference')}
-          className="focus:outline-hidden"
-        >
-          {/* Left Wrist */}
-          <rect
-            x="51"
-            y="276"
-            width="17"
-            height="14"
-            rx="3"
-            style={getRegionStyle('wrist_circumference')}
-          />
-          {/* Right Wrist */}
-          <rect
-            x="232"
-            y="276"
-            width="17"
-            height="14"
-            rx="3"
-            style={getRegionStyle('wrist_circumference')}
-          />
-        </g>
+          {/* ARMS - BICEP */}
+          <g
+            tabIndex={0}
+            role="button"
+            aria-label="Bicep Circumference"
+            onClick={() => onSelectRegion('bicep_circumference')}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('bicep_circumference')}
+            className="focus:outline-hidden"
+          >
+            <path d="M 78 150 L 92 166 L 77 220 L 61 210 Z" style={getRegionStyle('bicep_circumference')} />
+            <path d="M 222 150 L 239 210 L 223 220 L 208 166 Z" style={getRegionStyle('bicep_circumference')} />
+            <text x="67" y="188" textAnchor="middle" fontSize="7" fontWeight="600" fill={selectedId === 'bicep_circumference' ? '#ffffff' : '#334155'} pointerEvents="none">Bicep</text>
+            <text x="233" y="188" textAnchor="middle" fontSize="7" fontWeight="600" fill={selectedId === 'bicep_circumference' ? '#ffffff' : '#334155'} pointerEvents="none">Bicep</text>
+          </g>
 
-        {/* HANDS (Visual terminal) */}
-        <path d="M 52 291 Q 48 315 58 322 Q 68 315 67 291 Z" fill="#d6d3d1" stroke="#a8a29e" strokeWidth="1" />
-        <path d="M 233 291 Q 232 315 242 322 Q 252 315 248 291 Z" fill="#d6d3d1" stroke="#a8a29e" strokeWidth="1" />
+          {/* ARMS - FOREARM */}
+          <g
+            tabIndex={0}
+            role="button"
+            aria-label="Forearm Circumference"
+            onClick={() => onSelectRegion('forearm_circumference')}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('forearm_circumference')}
+            className="focus:outline-hidden"
+          >
+            <path d="M 61 212 L 77 222 L 66 282 L 52 275 Z" style={getRegionStyle('forearm_circumference')} />
+            <path d="M 239 212 L 248 275 L 234 282 L 223 222 Z" style={getRegionStyle('forearm_circumference')} />
+            <text x="63" y="250" textAnchor="middle" fontSize="6.5" fontWeight="600" fill={selectedId === 'forearm_circumference' ? '#ffffff' : '#334155'} pointerEvents="none">Forearm</text>
+            <text x="237" y="250" textAnchor="middle" fontSize="6.5" fontWeight="600" fill={selectedId === 'forearm_circumference' ? '#ffffff' : '#334155'} pointerEvents="none">Forearm</text>
+          </g>
 
-        {/* THIGHS */}
-        <g
-          tabIndex={0}
-          role="button"
-          aria-label="Thigh Circumference"
-          onClick={() => onSelectRegion('thigh_circumference')}
-          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('thigh_circumference')}
-          className="focus:outline-hidden"
-        >
-          {/* Left Thigh */}
-          <path
-            d="M 96 315 L 145 318 L 138 430 L 98 425 Z"
-            style={getRegionStyle('thigh_circumference')}
-          />
-          {/* Right Thigh */}
-          <path
-            d="M 155 318 L 204 315 L 202 425 L 162 430 Z"
-            style={getRegionStyle('thigh_circumference')}
-          />
-          <text x="117" y="375" textAnchor="middle" fontSize="8" fontWeight="600" fill="#292524" pointerEvents="none">
-            Thigh
-          </text>
-          <text x="183" y="375" textAnchor="middle" fontSize="8" fontWeight="600" fill="#292524" pointerEvents="none">
-            Thigh
-          </text>
-        </g>
+          {/* WRISTS */}
+          <g
+            tabIndex={0}
+            role="button"
+            aria-label="Wrist Circumference"
+            onClick={() => onSelectRegion('wrist_circumference')}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('wrist_circumference')}
+            className="focus:outline-hidden"
+          >
+            <rect x="50" y="276" width="18" height="15" rx="3.5" style={getRegionStyle('wrist_circumference')} />
+            <rect x="232" y="276" width="18" height="15" rx="3.5" style={getRegionStyle('wrist_circumference')} />
+          </g>
 
-        {/* KNEES (Neutral separator) */}
-        <circle cx="118" cy="437" r="11" fill="#d6d3d1" stroke="#a8a29e" strokeWidth="1" />
-        <circle cx="182" cy="437" r="11" fill="#d6d3d1" stroke="#a8a29e" strokeWidth="1" />
+          {/* HANDS */}
+          <path d="M 51 292 Q 47 315 57 322 Q 67 315 66 292 Z" fill="#e2e8f0" stroke="#cbd5e1" strokeWidth="1" />
+          <path d="M 233 292 Q 232 315 242 322 Q 252 315 248 292 Z" fill="#e2e8f0" stroke="#cbd5e1" strokeWidth="1" />
 
-        {/* CALVES */}
-        <g
-          tabIndex={0}
-          role="button"
-          aria-label="Calf Circumference"
-          onClick={() => onSelectRegion('calf_circumference')}
-          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('calf_circumference')}
-          className="focus:outline-hidden"
-        >
-          {/* Left Calf */}
-          <path
-            d="M 103 448 L 133 448 L 128 535 L 110 535 Z"
-            style={getRegionStyle('calf_circumference')}
-          />
-          {/* Right Calf */}
-          <path
-            d="M 167 448 L 197 448 L 190 535 L 172 535 Z"
-            style={getRegionStyle('calf_circumference')}
-          />
-          <text x="118" y="492" textAnchor="middle" fontSize="8" fontWeight="600" fill="#292524" pointerEvents="none">
-            Calf
-          </text>
-          <text x="182" y="492" textAnchor="middle" fontSize="8" fontWeight="600" fill="#292524" pointerEvents="none">
-            Calf
-          </text>
-        </g>
+          {/* THIGHS */}
+          <g
+            tabIndex={0}
+            role="button"
+            aria-label="Thigh Circumference"
+            onClick={() => onSelectRegion('thigh_circumference')}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('thigh_circumference')}
+            className="focus:outline-hidden"
+          >
+            <path d="M 94 316 L 144 320 L 137 430 L 96 425 Z" style={getRegionStyle('thigh_circumference')} />
+            <path d="M 156 320 L 206 316 L 204 425 L 163 430 Z" style={getRegionStyle('thigh_circumference')} />
+            <text x="115" y="375" textAnchor="middle" fontSize="8" fontWeight="600" fill={selectedId === 'thigh_circumference' ? '#ffffff' : '#334155'} pointerEvents="none">Thigh</text>
+            <text x="185" y="375" textAnchor="middle" fontSize="8" fontWeight="600" fill={selectedId === 'thigh_circumference' ? '#ffffff' : '#334155'} pointerEvents="none">Thigh</text>
+          </g>
 
-        {/* ANKLES */}
-        <g
-          tabIndex={0}
-          role="button"
-          aria-label="Ankle Circumference"
-          onClick={() => onSelectRegion('ankle_circumference')}
-          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('ankle_circumference')}
-          className="focus:outline-hidden"
-        >
-          {/* Left Ankle */}
-          <rect
-            x="108"
-            y="537"
-            width="22"
-            height="18"
-            rx="3"
-            style={getRegionStyle('ankle_circumference')}
-          />
-          {/* Right Ankle */}
-          <rect
-            x="170"
-            y="537"
-            width="22"
-            height="18"
-            rx="3"
-            style={getRegionStyle('ankle_circumference')}
-          />
-          <text x="119" y="549" textAnchor="middle" fontSize="6.5" fontWeight="600" fill="#292524" pointerEvents="none">
-            Ankle
-          </text>
-          <text x="181" y="549" textAnchor="middle" fontSize="6.5" fontWeight="600" fill="#292524" pointerEvents="none">
-            Ankle
-          </text>
-        </g>
+          {/* KNEES */}
+          <circle cx="116" cy="437" r="11" fill="#e2e8f0" stroke="#cbd5e1" strokeWidth="1" />
+          <circle cx="184" cy="437" r="11" fill="#e2e8f0" stroke="#cbd5e1" strokeWidth="1" />
 
-        {/* FEET */}
-        <path d="M 105 558 L 133 558 L 130 588 L 94 588 Z" fill="#d6d3d1" stroke="#a8a29e" strokeWidth="1" />
-        <path d="M 167 558 L 195 558 L 206 588 L 170 588 Z" fill="#d6d3d1" stroke="#a8a29e" strokeWidth="1" />
-      </svg>
+          {/* CALVES */}
+          <g
+            tabIndex={0}
+            role="button"
+            aria-label="Calf Circumference"
+            onClick={() => onSelectRegion('calf_circumference')}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('calf_circumference')}
+            className="focus:outline-hidden"
+          >
+            <path d="M 101 448 L 132 448 L 127 535 L 109 535 Z" style={getRegionStyle('calf_circumference')} />
+            <path d="M 168 448 L 199 448 L 191 535 L 173 535 Z" style={getRegionStyle('calf_circumference')} />
+            <text x="117" y="492" textAnchor="middle" fontSize="8" fontWeight="600" fill={selectedId === 'calf_circumference' ? '#ffffff' : '#334155'} pointerEvents="none">Calf</text>
+            <text x="183" y="492" textAnchor="middle" fontSize="8" fontWeight="600" fill={selectedId === 'calf_circumference' ? '#ffffff' : '#334155'} pointerEvents="none">Calf</text>
+          </g>
 
-      <div className="flex items-center gap-4 mt-3 text-xs text-stone-600">
+          {/* ANKLES */}
+          <g
+            tabIndex={0}
+            role="button"
+            aria-label="Ankle Circumference"
+            onClick={() => onSelectRegion('ankle_circumference')}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectRegion('ankle_circumference')}
+            className="focus:outline-hidden"
+          >
+            <rect x="107" y="537" width="22" height="18" rx="3.5" style={getRegionStyle('ankle_circumference')} />
+            <rect x="171" y="537" width="22" height="18" rx="3.5" style={getRegionStyle('ankle_circumference')} />
+            <text x="118" y="549" textAnchor="middle" fontSize="6.5" fontWeight="600" fill={selectedId === 'ankle_circumference' ? '#ffffff' : '#334155'} pointerEvents="none">Ankle</text>
+            <text x="182" y="549" textAnchor="middle" fontSize="6.5" fontWeight="600" fill={selectedId === 'ankle_circumference' ? '#ffffff' : '#334155'} pointerEvents="none">Ankle</text>
+          </g>
+
+          {/* FEET */}
+          <path d="M 104 558 L 132 558 L 129 588 L 92 588 Z" fill="#e2e8f0" stroke="#cbd5e1" strokeWidth="1" />
+          <path d="M 168 558 L 196 558 L 208 588 L 171 588 Z" fill="#e2e8f0" stroke="#cbd5e1" strokeWidth="1" />
+        </svg>
+      </div>
+
+      {/* Legend Badge */}
+      <div className="flex items-center gap-5 mt-4 py-1.5 px-3.5 bg-slate-100/80 rounded-full border border-slate-200/60 text-xs font-medium text-slate-600 shadow-2xs">
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-xs bg-emerald-500/50 border border-emerald-600 inline-block" />
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-xs" />
           <span>Saved</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-xs bg-blue-500/80 border border-blue-700 inline-block" />
+          <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-xs" />
           <span>Selected</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-xs bg-stone-200 border border-stone-400 inline-block" />
-          <span>Missing</span>
+          <span className="w-2.5 h-2.5 rounded-full bg-slate-300 border border-slate-400" />
+          <span>Unrecorded</span>
         </div>
       </div>
     </div>
