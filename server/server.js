@@ -136,6 +136,27 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`🚀 Body Measurement Vault API running on port ${PORT}`);
+
+  // Auto-ping bot to prevent Render free-tier instance from sleeping (spins down after 15 mins of inactivity)
+  const renderExternalUrl = process.env.RENDER_EXTERNAL_URL || (isProduction ? 'https://body-measurement-vault.onrender.com' : null);
+  if (renderExternalUrl) {
+    const PING_INTERVAL = 14 * 60 * 1000; // Ping every 14 minutes
+    console.log(`📡 Auto-ping keeper initialized for: ${renderExternalUrl} (every 14 mins)`);
+    
+    setInterval(async () => {
+      try {
+        const pingUrl = `${renderExternalUrl.replace(/\/+$/, '')}/health`;
+        const response = await fetch(pingUrl);
+        if (response.ok) {
+          console.log(`[Keeper Ping] ${new Date().toISOString()} - Ping sent to ${pingUrl}: status ${response.status}`);
+        } else {
+          console.warn(`[Keeper Ping] ${new Date().toISOString()} - Ping returned status: ${response.status}`);
+        }
+      } catch (err) {
+        console.error(`[Keeper Ping Error] Failed to ping server: ${err.message}`);
+      }
+    }, PING_INTERVAL);
+  }
 });
 
 export default app;
